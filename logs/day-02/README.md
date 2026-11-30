@@ -347,4 +347,3 @@ On first connect, type `yes` to save Mothman's host key fingerprint.
 <td><img src="images/shortest_cable_ever.jpg" width="250"><br>The shortest cable ever</td>
 </tr>
 </table>
-**Resume angle:** *"Built a Windows Server 2019 network services host (AD DS, DNS, DHCP, NAT, TFTP) and used PXE to deploy Debian to bare-metal clients. Diagnosed failures from TFTP and installer logs, including symlink extraction issues and clock skew breaking package signature verification."*
