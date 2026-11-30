@@ -1,7 +1,9 @@
 # Day 02: PXE Booting Debian onto Mothman
 
 > **Date:** 2026-11-28
+> 
 > **Goal:** Put an OS on the rack machines that don't have one yet, starting with Mothman.
+> 
 > **Result:** ✅ Mothman installed Debian 13 over the network from Decarabia, Decarabia now provides DHCP, NAT, and PXE for the lab, and Mothman can be managed over SSH.
 
 ---
@@ -82,7 +84,7 @@ The old router was removed, so **Decarabia** now provides all the lab network se
 | TFTP | Decarabia | Tftpd64, serving `C:\TFTP` |
 
 > **Cabling note:** A patch panel is passive. Each device's panel port needs its own patch cable to the switch.
-
+> 
 > **Wi-Fi note:** Decarabia's USB Wi-Fi adapter was moved to **2.4 GHz** (adapter Properties → Advanced → channel mode). It gets through walls better than 5 GHz but is slower.
 
 ---
@@ -107,10 +109,10 @@ Set on the **Ethernet** adapter (`ncpa.cpl` → Ethernet → Properties → IPv4
 **Install:** Server Manager → Manage → Add Roles and Features → **DHCP Server**.
 
 > ⚠️ **Gotcha:** The Next and Install buttons stayed grayed out on the Features page. The roles that were already ticked are the ones that are already installed, so the wizard saw no changes. **DHCP Server itself wasn't ticked.** Ticking it fixed the problem.
-
-**Post-install:** In Server Manager, click the yellow flag and then **Complete DHCP configuration**. This authorizes the server in Active Directory using a domain admin account.
-
-**New Scope** (Tools → DHCP → Decarabia → IPv4 → New Scope):
+> 
+> **Post-install:** In Server Manager, click the yellow flag and then **Complete DHCP configuration**. This authorizes the server in Active Directory using a domain admin account.
+> 
+> **New Scope** (Tools → DHCP → Decarabia → IPv4 → New Scope):
 
 | Wizard page | Value |
 |---|---|
@@ -156,7 +158,7 @@ A warning said RRAS was "unable to open ports… in Windows Firewall." Those por
 | 7-Zip (Windows x64) | https://www.7-zip.org |
 
 > 💡 Server 2019 has `tar` built in, so `tar -xf netboot.tar.gz` also works without 7-Zip.
-
+> 
 > ⚠️ **Downloads on Server 2019:** Google search wouldn't load because of **IE Enhanced Security Configuration**, which is on by default. You can turn it off in Server Manager → Local Server, or download on another PC and copy the files over on a USB stick, which is what we did.
 
 ### Tftpd64 settings
