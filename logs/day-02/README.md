@@ -318,8 +318,8 @@ On first connect, type `yes` to save Mothman's host key fingerprint.
 - [ ] Put Mothman's **SATA drive first** in the boot order
 - [ ] Switch to the **Tftpd64 Service edition** so TFTP runs without anyone signed in
 - [ ] Set Decarabia's DNS to 192.168.0.10 primary, 127.0.0.1 secondary
-- [ ] Confirm the AD domain's full DNS name (Server Manager → Local Server → Domain)
-- [ ] Next OS installs: **Proxmox VE on Pixie and Jack Frost**, then cluster them with Mothman as QDevice
+- [x] Confirm the AD domain's full DNS name → **`nicea.local`** (confirmed Day 03 with `(Get-ADDomain).DNSRoot`)
+- [ ] Next OS installs: **Proxmox VE on Pixie and Jack Frost**, then cluster them with Mothman as QDevice *(Pixie is temporarily running Windows 11 Pro as an AD test client; see Day 03)*
 
 ---
 
