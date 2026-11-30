@@ -39,6 +39,14 @@ Each in-rack PC got a numbered sticker.
 
 ---
 
+<table>
+<tr>
+<td><img src="images/new_layout_01.jpg" width="250"><br>New rack layout</td>
+<td><img src="images/new_layout_02.jpg" width="250"><br>New rack layout</td>
+<td><img src="images/new_layout_03.jpg" width="250"><br>New rack layout</td>
+</tr>
+</table>
+
 ## 2. The Plan
 
 Decarabia already runs Windows Server 2019, so the other three machines needed an OS.
@@ -242,6 +250,17 @@ When it worked, the boot screen showed the client MAC, the client IP, and the ga
 | Software | **SSH server + standard system utilities**. Desktop/GNOME unticked. | Headless server, saves RAM |
 | GRUB | Yes, on Mothman's disk. OS prober: No. | Debian is the only OS on the disk |
 
+<table>
+<tr>
+<td><img src="images/debian_install_01.jpg" width="250"><br>Debian installer starting over PXE</td>
+<td><img src="images/debian_install_02.jpg" width="250"><br>Debian install in progress</td>
+<td><img src="images/debian_install_03.jpg" width="250"><br>Debian install in progress</td>
+</tr>
+<tr>
+<td><img src="images/debian_failure_01.jpg" width="250"><br>Install failure: the clock-skew problem</td>
+<td><img src="images/debian_success_01.jpg" width="250"><br>Debian 13 installed on Mothman</td>
+</tr>
+</table>
 ---
 
 ## 10. Troubleshooting Log
@@ -299,8 +318,8 @@ On first connect, type `yes` to save Mothman's host key fingerprint.
 - [ ] Put Mothman's **SATA drive first** in the boot order
 - [ ] Switch to the **Tftpd64 Service edition** so TFTP runs without anyone signed in
 - [ ] Set Decarabia's DNS to 192.168.0.10 primary, 127.0.0.1 secondary
-- [ ] Confirm the AD domain's full DNS name (Server Manager → Local Server → Domain)
-- [ ] Next OS installs: **Proxmox VE on Pixie and Jack Frost**, then cluster them with Mothman as QDevice
+- [x] Confirm the AD domain's full DNS name → **`nicea.local`** (confirmed Day 03 with `(Get-ADDomain).DNSRoot`)
+- [ ] Next OS installs: **Proxmox VE on Pixie and Jack Frost**, then cluster them with Mothman as QDevice *(Pixie is temporarily running Windows 11 Pro as an AD test client; see Day 03)*
 
 ---
 
@@ -319,4 +338,13 @@ On first connect, type `yes` to save Mothman's host key fingerprint.
 | Troubleshooting from logs (Tftpd64, syslog) | ✅ | ✅ | |
 | Clock skew breaking signature verification | | | ✅ |
 
+
+## EXTRAS
+
+<table>
+<tr>
+<td><img src="images/senior_technician_01.jpg" width="250"><br>Senior technician on duty</td>
+<td><img src="images/shortest_cable_ever.jpg" width="250"><br>The shortest cable ever</td>
+</tr>
+</table>
 **Resume angle:** *"Built a Windows Server 2019 network services host (AD DS, DNS, DHCP, NAT, TFTP) and used PXE to deploy Debian to bare-metal clients. Diagnosed failures from TFTP and installer logs, including symlink extraction issues and clock skew breaking package signature verification."*
