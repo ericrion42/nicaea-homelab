@@ -34,20 +34,20 @@ This is a homelab environment I'm building to learn the kind of IT technician sk
 
 The following hardware is housed in a Tecmojo 12U, 10-inch mini rack.
 
-| ID Name    | Hardware                                    | Role                                   |
-|------------|---------------------------------------------|----------------------------------------|
-| _N/A_        | Tecmojo 12-Port Cat6 Patch Panel, 0.5U      | Network connection/cable management    |
-| _N/A_        | NodeQore PDU/Surge Protector 4 Rear Outlets | Power and surge protection             |
-| _N/A_        | GeeekPi 7.84" 1280x400 LCD 2U Touch Screen  | **PLANNED:** Monitor and input         |
-| _N/A_        | 1U 3.5" dual HDD hot-swap enclosure         | **PLANNED:** Secondary NAS             |
-| **Pascal**     | NETGEAR GS308E 8-port switch                | Core rack switch                       |
-| **Cerberus**   | TP-Link TL-WR1512X Roam 6 AX1500 Router     | **PLANNED:**  Edge router and firewall |
-| **Decarabia**  | Lenovo M910q Tiny, i5-6500T, 16GB RAM       | Windows Server 2019 domain controller  |
-| **Pixie**      | Lenovo M710q, i3-6100T, 8GB RAM             | **PLANNED:** Proxmox hypervisor        |
-| **Jack Frost** | Lenovo M710q, i3-6100T, 8GB RAM             | **PLANNED:** Proxmox hypervisor        |
-| **Mothman**    | Lenovo M710q, Pentium, 4GB RAM              | _**UNDECIDED**_                          |
-| **Kobold**     | Dell Wyse 3040 Thin Client                  | **PLANNED:** Thin client for RDP into lab servers |
-| **Lilim**      | Raspberry Pi 3 Model B+ Board, 3B+ (1GB)    | **PLANNED:** Pi-hole (DNS ad blocking) |
+| Sticker | ID Name        | Hardware                                    | Role                                   |
+|:-------:|----------------|---------------------------------------------|----------------------------------------|
+| _N/A_   | _N/A_          | Tecmojo 12-Port Cat6 Patch Panel, 0.5U      | Network connection/cable management    |
+| _N/A_   | _N/A_          | NodeQore PDU/Surge Protector 4 Rear Outlets | Power and surge protection             |
+| _N/A_   | _N/A_          | GeeekPi 7.84" 1280x400 LCD 2U Touch Screen  | **PLANNED:** Monitor and input         |
+| _N/A_   | _N/A_          | 1U 3.5" dual HDD hot-swap enclosure         | **PLANNED:** Secondary NAS             |
+| _N/A_   | **Pascal**     | NETGEAR GS308E 8-port switch                | Core rack switch                       |
+| _N/A_   | **Cerberus**   | TP-Link TL-WR1512X Roam 6 AX1500 Router     | **PLANNED:**  Edge router and firewall |
+| 1       | **Decarabia**  | Lenovo M910q Tiny, i5-6500T, 16GB RAM       | Windows Server 2019 domain controller  |
+| 2       | **Pixie**      | Lenovo M710q, i3-6100T, 8GB RAM             | **PLANNED:** Proxmox hypervisor        |
+| 3       | **Jack Frost** | Lenovo M710q, i3-6100T, 8GB RAM             | **PLANNED:** Proxmox hypervisor        |
+| 4       | **Mothman**    | Lenovo M710q, Pentium, 4GB RAM              | _**UNDECIDED**_                        |
+| _N/A_   | **Kobold**     | Dell Wyse 3040 Thin Client                  | **PLANNED:** Thin client for RDP into lab servers |
+| _N/A_   | **Lilim**      | Raspberry Pi 3 Model B+ Board, 3B+ (1GB)    | **PLANNED:** Pi-hole (DNS ad blocking) |
   
 The following hardware is independent of the mini rack.
 
