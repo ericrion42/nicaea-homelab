@@ -1,7 +1,9 @@
 # Day 03: Active Directory "New Hire" Ticket Run
 
 > **Date:** 2026-11-29
+> 
 > **Goal:** Practice data center technician habits (read the ticket, verify before acting, change one thing at a time, document) by working an Active Directory onboarding as a series of tickets.
+> 
 > **Result:** ✅ Pixie rebuilt as a domain client, an OU structure created for the lab's fictional company (the **Nanjo Group**), new hire **Alfred Yamaoka** onboarded, and Pixie joined to **nicea.local** with Alfred signing in on his domain account. Along the way, a "non-existent domain" DNS error was traced to the domain name being misspelled in the lab's own documentation.
 
 ---
@@ -34,6 +36,8 @@
 
 **Fictional company:** the **Nanjo Group** (Kei Nanjo's family company in *Revelations: Persona*). Tickets use the **NJG-** prefix.
 
+![Rack PCs labeled with numbered stickers](images/rack_labeling.jpg)
+
 ---
 
 ## 2. Display Fix: "No Signal" on Decarabia
@@ -53,6 +57,8 @@
 | 7 | Re-tested the "failed" adapter | ✅ Works | Step 1 was a **false negative** |
 | 8 | Power plan (`powercfg.cpl`) | Display off: 10 min · Sleep: Never | It was **display off**, not system sleep. The session was locked, not signed out, so all services kept running. |
 
+![GeeekPi touch screen in the rack showing Decarabia's desktop](images/rack_touchscreen.jpg)
+
 > 🧠 **Lesson:** Confirm the source is awake and sending video before blaming cables. Swap in known-good parts to isolate the fault, and re-test anything ruled out under bad conditions.
 
 ---
@@ -69,6 +75,8 @@ The inventory listed Pixie as "no OS," but booting it showed an existing install
 |---|---|---|
 | Version | `winver` | Windows 11 Pro 24H2 (build 26100.6584) |
 | Domain | `sysdm.cpl` | WORKGROUP |
+
+![Windows 11 Pro installing on Pixie](images/installing_win11pro.jpg)
 
 That install had an unknown history and was on **24H2, whose Home/Pro support ended October 13, 2026**. It had also been forced onto an unsupported CPU (the i3-6100T isn't on Windows 11's list). **Decision:** wipe it and do a clean install from trusted media. **Windows 10 Pro** was kept as a fallback USB.
 
@@ -308,4 +316,3 @@ To learn the **RHEL family** (`dnf`, SELinux, firewalld) alongside Debian and Ub
 | PowerShell administration when the GUI fails | ✅ | ✅ | |
 | Ticket workflow: verify, scope, change requests | ✅ | | ✅ |
 
-**Resume angle:** *"Ran an Active Directory onboarding as a ticket queue on Windows Server 2019: built OUs, users, and security groups, joined a rebuilt Windows 11 client to the domain, and isolated it from the internet with a per-device DHCP option. Traced a 'non-existent domain' DNS failure to a misspelled domain name in the lab's own documentation by verifying against `Get-DnsServerZone` and `Get-ADDomain`."*
