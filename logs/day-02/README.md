@@ -229,7 +229,7 @@ When it worked, the boot screen showed the client MAC, the client IP, and the ga
 | Prompt | Choice | Reason |
 |---|---|---|
 | Hostname | `mothman` | |
-| Domain | `nicaea.local` *(to verify)* | Only used for local DNS search. Debian doesn't join AD here. |
+| Domain | `nicea.local` | Only used for local DNS search. Debian doesn't join AD here. |
 | Mirror | `deb.debian.org`, HTTP | apt checks signatures, so HTTPS isn't required. FTP is no longer supported. |
 | Release | Trixie (stable) | Forky is testing and Sid is unstable |
 | Root password | **Blank** | Locks root and gives the first user sudo, which is the safer habit |
