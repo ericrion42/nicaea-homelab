@@ -1,7 +1,9 @@
 # Day 04: Cable Management Day (CHG-0002)
 
 > **Date:** 2026-12-02
+> 
 > **Goal:** Move the rack's PDU from the front to the rear of the rack as a planned change, then continue the Nanjo Group ticket queue.
+> 
 > **Result:** 🔄 The day was reassigned to cable management. A pre-change check found that the PDU was also hiding the tiny PCs' power bricks, so CHG-0002 grew to cover the PDU move, a cabling rework, rack plates, and a new drive tray. NJG-0004 onward moved to the next session.
 
 ---
