@@ -1,7 +1,9 @@
 # Day 05: Closing CHG-0002 and Working the Nanjo Group Ticket Queue
 
 > **Date:** 2026-12-04
+> 
 > **Goal:** Close CHG-0002 (PDU move and cabling rework) with a proper power-on and health check, then work the Nanjo Group ticket queue.
+> 
 > **Result:** ✅ CHG-0002 closed after a hard power-off review that turned up a second, undocumented outage. NJG-0004 (mapped drive via Group Policy) and NJG-0005 (lockout, unlock, reset) closed. NJG-0006 (DC registering an unreachable address) has a workaround in place and a permanent fix planned. Remote admin over RDP works from Pixie.
 
 ---
@@ -118,7 +120,7 @@ Get-WinEvent -LogName "DFS Replication" -MaxEvents 5 | Format-List TimeCreated, 
 
 | # | Step | Result | What it showed |
 |:-:|---|---|---|
-| 1 | Signed in as Alfred (domain account) | ✅ | AD logon works after the reboot |
+| 1 | Signed in as Alfred (domain account) | ✅ Signed in | AD logon works after the reboot. The account is unlocked and the reset password works. Ticket closed. |
 | 2 | `ipconfig` | First try: *not recognized* | A typo. Read errors literally. |
 | 3 | `ipconfig` | ✅ **192.168.0.101**, gateway **192.168.0.1**, Wi-Fi disconnected | The reservation and dead-end gateway still block internet access |
 | 4 | `nslookup nicea.local` | Resolves, but returns **two** addresses: 192.168.0.10 and one on the home network | Became NJG-0006 |
@@ -134,12 +136,12 @@ Get-WinEvent -LogName "DFS Replication" -MaxEvents 5 | Format-List TimeCreated, 
 | # | Step | Result | What it showed |
 |:-:|---|---|---|
 | 1 | Identify: which machine owns the second address? | Guessed Mothman ❌, then **Decarabia** ✅ | Decarabia is the only machine on both the lab network and the home network (through its Wi-Fi adapter) |
-| 2 | Theory | Decarabia registers its Wi-Fi address in DNS | |
+| 2 | Theory | Decarabia registers its Wi-Fi address in DNS | Lab clients can't reach that address, so some lookups would point to a dead end. |
 | 3 | Test: list the zone's A records | `RecordData` hid the IPs | Needed a calculated property to show them |
 | 4 | Test again with the IP shown | The `@` (domain) and `Decarabia` records each had **both** addresses | ✅ Theory confirmed |
 | 5 | Fix, part 1 | `ncpa.cpl` → Wi-Fi → IPv4 → Advanced → DNS → untick **Register this connection's addresses in DNS** | Stops the host record from being registered |
-| 6 | Deleted both stale records with `Remove-DnsServerResourceRecord` | ✅ | |
-| 7 | Pixie: `ipconfig /flushdns`, `nslookup nicea.local` | ✅ Only 192.168.0.10 | |
+| 6 | Deleted both stale records with `Remove-DnsServerResourceRecord` | ✅ | Only the 192.168.0.10 records remain. |
+| 7 | Pixie: `ipconfig /flushdns`, `nslookup nicea.local` | ✅ Only 192.168.0.10 | The fix works, at least for now. |
 | 8 | Verify it holds: `Restart-Service Netlogon`, then re-test | ❌ The `@` record came back | 💡 **Netlogon** registers the domain's records for every DC address and ignores the adapter checkbox |
 | 9 | Workaround: deleted the `@` record again | ✅ Only 192.168.0.10 | It will return on Netlogon's next refresh |
 
@@ -170,7 +172,7 @@ Get-DnsServerResourceRecord -ZoneName nicea.local -RRType A | Format-List HostNa
 | 4 | Created GPO **Nanjo-Staff-DriveMap** and linked it to Staff | First try left a `>>` prompt, then ✅ | 💡 `>>` means PowerShell is waiting for an unclosed quote |
 | 5 | GPMC → User Configuration → Preferences → Windows Settings → Drive Maps | Update, `\\Decarabia\Staff`, Reconnect, label **Staff**, letter **S** | Drive maps are set in the GUI |
 | 6 | PIXIE: `gpupdate /force`, then sign out and back in | ✅ **S: (Staff)** in This PC | Drive maps apply at sign-in |
-| 7 | `gpresult /r` | ✅ **Nanjo-Staff-DriveMap** under applied user GPOs | |
+| 7 | `gpresult /r` | ✅ **Nanjo-Staff-DriveMap** under applied user GPOs | The GPO applied to Alfred's account. |
 | 8 | Saved a file to S: as Alfred and found it in `C:\Shares\Staff` on Decarabia | ✅ | Tested end to end |
 
 ```powershell
@@ -236,7 +238,7 @@ I terminated a crossover cable, with **T568A** on one end and **T568B** on the o
 
 | # | Step | Result | What it showed |
 |:-:|---|---|---|
-| 1 | Cable tester, near end | 1, 2, 3, 4, 5, 6, 7, 8 | |
+| 1 | Cable tester, near end | 1, 2, 3, 4, 5, 6, 7, 8 | Straight 1–8 sequence on the near end. |
 | 2 | Cable tester, far end | 3, 6, 1, 4, 5, 2, 7, 8 | ✅ Pins 1-2 and 3-6 swapped: a correct crossover |
 | 3 | "G" light dark | Normal | G is the shield, which only lights on shielded cable |
 
